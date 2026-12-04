@@ -26,10 +26,12 @@
     r = r || A.reglages();
     if (!S.aDom) return r;
     var h = document.documentElement;
-    if (r.theme === 'auto') h.removeAttribute('data-theme'); else h.setAttribute('data-theme', r.theme === 'sombre' ? 'dark' : 'light');
+    /* le thème du logiciel n'est touché que si on l'a choisi dans le socle */
+    if (r.theme !== 'auto') { h.setAttribute('data-theme', r.theme === 'sombre' ? 'dark' : 'light'); A._themePose = true; }
+    else if (A._themePose) { h.removeAttribute('data-theme'); A._themePose = false; }
     var saison = r.saison === 'auto' ? A.saisonDu() : r.saison;
     if (saison && saison !== 'aucune') h.dataset.saison = saison; else delete h.dataset.saison;
-    h.style.fontSize = r.texte + '%';
+    if (r.texte !== 100 || h.style.fontSize) h.style.fontSize = r.texte === 100 ? '' : r.texte + '%';
     h.dataset.densite = r.densite;
     h.classList.toggle('sc-contraste', !!r.contraste);
     h.classList.toggle('sc-sans-anim', !r.animations);

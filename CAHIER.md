@@ -59,5 +59,7 @@ Déjà en place avant le socle 2.0 : contrôle qualité et sources/fraîcheur (p
 
 ## Historique
 
+- **2.0.1** (2026-12-04) : le socle ne touche plus au thème ni à la taille du texte du logiciel tant qu’on ne les a pas changés dans les Réglages communs ; styles des éléments « details » et « kbd » limités aux fenêtres du socle.
+
 - **2.0.0** (2026-12-03) : les 13 modules ci-dessus, banc d’essai de 68 cas, page de démonstration `demo/index.html`, pilote Berge & Bois.
 - **1.0.0** (2026-12-02) : module Contrôle qualité.
