@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Socle 2.0 — démonstration</title>
+<link rel="stylesheet" href="../dist/socle.css">
+<style>
+  :root{--accent:#1F7A52;--surface:#fff;--surface-2:#F5F7F4;--ink:#17201A;--ink-3:#6C7A71;--line:#CDD5CD}
+  :root[data-theme="dark"]{--surface:#1B211D;--surface-2:#232A25;--ink:#E6ECE7;--ink-3:#9AA79F;--line:#39433C}
+  body{margin:0;font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface-2);color:var(--ink)}
+  .app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+  nav.lat{background:#17201A;color:#DDE5DF;padding:1em}
+  nav.lat h1{font-size:1.1em;margin:0 0 1em}
+  nav.lat button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;padding:.5em;border-radius:6px;font:inherit;cursor:pointer}
+  nav.lat button:hover{background:#2a352e}
+  main{padding:1.5em 2em}
+  .cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1em}
+  .carte{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1em}
+  table{width:100%;border-collapse:collapse;background:var(--surface)} td,th{padding:.5em;border-bottom:1px solid var(--line);text-align:left}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="lat">
+    <h1>🌿 Démo Chantier</h1>
+    <button data-ecran="accueil" id="b-accueil">Tableau de bord</button>
+    <button data-ecran="chantiers" id="b-ajout" data-aide="Ajoute un chantier d’exemple (Ctrl+Z pour annuler)">+ Ajouter un chantier</button>
+    <button id="b-suppr" data-aide="Met le dernier chantier à la corbeille">🗑 Supprimer le dernier</button>
+    <button id="b-pdf">📄 Export PDF</button>
+    <button id="b-csv">📊 Export Excel (CSV)</button>
+    <button id="b-reg">⚙ Réglages communs</button>
+  </nav>
+  <main>
+    <h2>Tableau de bord</h2>
+    <div class="cartes">
+      <div class="carte" id="alertes"></div>
+      <div class="carte"><h3>Essayer</h3><p><kbd>Ctrl</kbd>+<kbd>K</kbd> recherche · <kbd>Ctrl</kbd>+<kbd>Z</kbd> annuler · <kbd>Ctrl</kbd>+<kbd>I</kbd> assistant · <kbd>Ctrl</kbd>+<kbd>/</kbd> raccourcis · <kbd>F1</kbd> aide</p></div>
+    </div>
+    <h2>Chantiers</h2>
+    <table><thead><tr><th>Nom</th><th>Ville</th><th>Client</th><th>Montant HT</th></tr></thead><tbody id="liste"></tbody></table>
+  </main>
+</div>
+<script src="../dist/socle.js"></script>
+<script>
+  const CLE = 'demo_chantiers';
+  const lire = () => JSON.parse(localStorage.getItem(CLE) || '[]');
+  const exemples = [
+    {nom: 'Étang de la Raille', ville: 'Apt', client: 'Commune d’Apt', ht: 48200},
+    {nom: 'Phyto-épuration Saignon', ville: 'Saignon', client: 'Commune de Saignon', ht: 96500},
+    {nom: 'Bassin d’agrément', ville: 'Gordes', client: 'M. Durand', ht: 12750}
+  ];
+  function dessiner() {
+    document.getElementById('liste').innerHTML = lire().map(c => `<tr><td>${Socle.u.esc(c.nom)}</td><td>${Socle.u.esc(c.ville)}</td><td>${Socle.u.esc(c.client)}</td><td>${c.ht.toLocaleString('fr-FR')} €</td></tr>`).join('') || '<tr><td colspan="4">Aucun chantier.</td></tr>';
+    Socle.alertes.bloc(document.getElementById('alertes'));
+  }
+  Socle.init({logiciel: 'Démo Chantier', version: '2.0.0', suite: 'chantier', cles: [CLE], depot: 'didail84/socle', recharger: dessiner,
+    demo: {noms: ['client', 'nom'], villes: ['ville'], prix: ['ht']}});
+  Socle.ui.installer({barre: true});
+  Socle.recherche.source('Chantiers', () => lire().map((c, i) => ({titre: c.nom, sous: c.ville + ' · ' + c.client, type: 'chantier', id: String(i), ouvrir: () => Socle.notifications.toast('Ouverture de « ' + c.nom + ' »', 'info')})));
+  Socle.alertes.source(() => lire().length ? [{texte: 'Analyse d’eau à refaire : ' + lire()[0].nom, niveau: 'warn'}, {texte: lire().length + ' chantier(s) en cours', niveau: 'info'}] : []);
+  Socle.ia.regle(q => /géotextile/i.test(q) ? 'Géotextile 300 g/m² minimum sous une bâche EPDM (règle du logiciel).' : null);
+  Socle.aide.visite([{selecteur: '#b-ajout', texte: 'Ajoutez ici un chantier. Ctrl+Z annule.'}, {selecteur: '.sc-b-rech', texte: 'La recherche universelle trouve tout (Ctrl+K).'}, {selecteur: '.sc-b-reg', texte: 'Sauvegardes, profils, affichage, sécurité : tout est ici.'}]);
+  Socle.aide.page({titre: 'Créer un chantier', texte: 'Cliquez sur « + Ajouter un chantier ».'});
+  document.getElementById('b-ajout').onclick = () => { const l = lire(); l.push(exemples[l.length % 3]); localStorage.setItem(CLE, JSON.stringify(l)); dessiner(); };
+  document.getElementById('b-suppr').onclick = () => { const l = lire(); const c = l.pop(); if (!c) return; Socle.historique._enCours = true; localStorage.setItem(CLE, JSON.stringify(l)); Socle.historique._enCours = false; Socle.corbeille.jeter('chantier', c, c.nom, o => { const m = lire(); m.push(o); localStorage.setItem(CLE, JSON.stringify(m)); dessiner(); }); dessiner(); };
+  document.getElementById('b-pdf').onclick = () => Socle.exports.exporterPDF('chantiers', 'Liste des chantiers', [{titre: 'Chantiers en cours'}, {tableau: {lignes: lire(), colonnes: [{cle: 'nom', titre: 'Nom'}, {cle: 'ville', titre: 'Ville'}, {cle: 'ht', titre: 'HT (€)'}]}}]);
+  document.getElementById('b-csv').onclick = () => Socle.exports.exporterCSV('chantiers', lire(), [{cle: 'nom', titre: 'Nom'}, {cle: 'ville', titre: 'Ville'}, {cle: 'ht', titre: 'Montant HT'}]);
+  document.getElementById('b-reg').onclick = () => Socle.ui.reglages();
+  Socle.sur('donnees-restaurees', dessiner);
+  dessiner();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "socle",
+  "version": "2.0.0",
+  "description": "Socle commun des logiciels de Didier Beltran : sauvegardes, historique, recherche, IA, profils, sécurité, exports, mode démo…",
+  "author": {"name": "Didier Beltran"},
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "build": "node construire.js",
+    "test": "node tests/banc-socle.js"
+  }
+}
