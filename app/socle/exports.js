@@ -55,7 +55,11 @@
     return E.telecharger(nom.replace(/\.xlsx$/, '') + '.xlsx', new Blob([buf], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
   };
 
-  E.entete = function () { return S.conf.entete || ENTETES[S.conf.suite] || S.conf.logiciel; };
+  E.entete = function () {
+    var c = S.carrefour && S.stock.lire('entete', null);
+    if (c && c.societe && S.conf.suite === 'chantier') return [c.societe, [c.adresse, [c.cp, c.ville].filter(Boolean).join(' ')].filter(Boolean).join(', '), c.siret ? 'SIRET ' + c.siret : ''].filter(Boolean).join(' — ');
+    return S.conf.entete || ENTETES[S.conf.suite] || S.conf.logiciel;
+  };
 
   /* PDF simple et pro : titre, blocs de texte et tableaux, en-tête et numéros de page.
      blocs = [{titre:'…'}, {texte:'…'}, {tableau:{lignes, colonnes}}] */

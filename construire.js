@@ -3,7 +3,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const ORDRE = ['noyau', 'historique', 'securite', 'sauvegarde', 'notifications', 'recherche', 'base', 'ia', 'exports', 'famille', 'confort', 'suivi', 'interface'];
+const ORDRE = ['noyau', 'historique', 'securite', 'sauvegarde', 'notifications', 'recherche', 'base', 'ia', 'exports', 'famille', 'confort', 'suivi', 'carrefour', 'interface'];
 const dir = path.join(__dirname, 'app', 'socle');
 const version = /S\.version = '([^']+)'/.exec(fs.readFileSync(path.join(dir, 'noyau.js'), 'utf8'))[1];
 const corps = ORDRE.map((m) => `/* ===== ${m}.js ===== */\n` + fs.readFileSync(path.join(dir, m + '.js'), 'utf8')).join('\n');

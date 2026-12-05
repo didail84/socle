@@ -59,7 +59,7 @@
   /* ---------- Panneau Réglages communs ---------- */
   var ONGLETS = [
     ['sauvegardes', 'Sauvegardes'], ['profils', 'Profils'], ['affichage', 'Affichage'], ['securite', 'Sécurité'],
-    ['ia', 'Assistant IA'], ['historique', 'Historique et corbeille'], ['usage', 'Statistiques'], ['avance', 'Avancé']
+    ['ia', 'Assistant IA'], ['communs', 'Partage et société'], ['historique', 'Historique et corbeille'], ['usage', 'Statistiques'], ['avance', 'Avancé']
   ];
   S.ui.reglages = function (onglet) {
     onglet = typeof onglet === 'string' ? onglet : 'sauvegardes';
@@ -123,6 +123,7 @@
       c.innerHTML = '<p class="sc-form"><label>Thème ' + sel('theme', [['auto', 'Comme le système'], ['clair', 'Clair'], ['sombre', 'Sombre']]) + '</label></p>' +
         '<p class="sc-form"><label>Décor de saison ' + sel('saison', [['auto', 'Automatique (' + S.accessibilite.saisonDu() + ')'], ['aucune', 'Aucun'], ['noel', 'Noël'], ['printemps', 'Printemps'], ['ete', 'Été'], ['automne', 'Automne'], ['halloween', 'Halloween'], ['hiver', 'Hiver']]) + '</label></p>' +
         '<p class="sc-form"><label>Taille du texte <input data-k="texte" type="range" min="80" max="160" step="10" value="' + r.texte + '"> <span>' + r.texte + ' %</span></label></p>' +
+        '<p class="sc-form"><label>Niveau d’affichage des calculs <select class="sc-niv"><option value="simple">Simple — la réponse en clair</option><option value="detail">Détail — les étapes</option><option value="expert">Expert — formules, normes, coefficients</option></select></label></p>' +
         '<p class="sc-form"><label>Densité ' + sel('densite', [['confort', 'Confort'], ['compacte', 'Compacte'], ['gros', 'Gros boutons (gants, chantier)']]) + '</label></p>' +
         '<p class="sc-form"><label><input data-k="contraste" type="checkbox"' + (r.contraste ? ' checked' : '') + '> Contraste renforcé</label> <label><input data-k="animations" type="checkbox"' + (r.animations ? ' checked' : '') + '> Animations</label></p>' +
         '<p class="sc-form"><label>Vitesse de lecture à voix haute <input data-k="voix" type="range" min="0.6" max="1.6" step="0.1" value="' + r.voix + '"></label> <button class="sc-btn sc-essai">Essayer</button></p>' +
@@ -135,6 +136,7 @@
         };
       });
       q(c, '.sc-essai').onclick = function () { S.accessibilite.lire('Bonjour, voici la lecture à voix haute de ' + S.conf.logiciel + '.'); };
+      var nv = q(c, '.sc-niv'); nv.value = S.carrefour.niveau(); nv.onchange = function () { S.carrefour.choisirNiveau(nv.value); };
       var lg = q(c, '.sc-lg'); lg.value = S.traduction.langue; lg.onchange = function () { S.traduction.choisir(lg.value); };
     },
     securite: function (c) {
@@ -157,6 +159,23 @@
       q(c, '.sc-ok').onclick = function () { S.ia.regler({cle: q(c, '.k').value.trim(), modele: q(c, '.m').value.trim() || 'gemini-2.5-flash', plafondJour: +q(c, '.p').value || 200}); S.notifications.toast('Réglages IA enregistrés', 'ok'); };
       q(c, '.sc-test').onclick = function () { q(c, '.sc-res').textContent = '…'; S.ia.demander('Réponds seulement « OK ».', {sansCache: true, contexte: null}).then(function (x) { q(c, '.sc-res').textContent = '✅ ' + x.texte + ' (' + x.source + ')'; }).catch(function (err) { q(c, '.sc-res').textContent = '❌ ' + err.message; }); };
       q(c, '.sc-vc').onclick = function () { S.stock.ecrire('ia-cache', {}); S.notifications.toast('Cache vidé', 'ok'); };
+    },
+    communs: function (c) {
+      var en = S.carrefour.entete(), part = S.carrefour.partage();
+      var champs = [['societe', 'Société'], ['adresse', 'Adresse'], ['cp', 'Code postal'], ['ville', 'Ville'], ['tel', 'Téléphone'], ['mail', 'Courriel'], ['siret', 'SIRET'], ['mentions', 'Mentions bas de page']];
+      c.innerHTML = '<h3>Réglages partagés entre tous les logiciels</h3><p><label><input type="checkbox" class="sc-part"' + (part ? ' checked' : '') + '> Ce logiciel utilise les réglages communs</label></p>' +
+        '<p class="sc-note">Thème, taille du texte, densité, langue, niveau d’affichage, clé de l’assistant IA, code de verrouillage, profils et en-tête société : changés ici ou dans n’importe quel logiciel, ils s’appliquent partout (fichier Documents/Didail/reglages-communs.json).</p>' +
+        '<h3>En-tête société (PDF, devis, notes de calcul)</h3>' + champs.map(function (x) { return '<p class="sc-form"><label>' + x[1] + ' <input data-e="' + x[0] + '" value="' + e(en[x[0]] || '') + '" style="width:22em"></label></p>'; }).join('') +
+        '<p><button class="sc-btn sc-prim sc-ent">Enregistrer l’en-tête</button></p>' +
+        '<h3>Le Carrefour</h3><p><button class="sc-btn sc-car">Ouvrir le Carrefour (Ctrl+Maj+K)</button> <button class="sc-btn sc-fen">Fenêtre et dispositions</button> <button class="sc-btn sc-nv">Quoi de neuf</button> <button class="sc-btn sc-pro">Prochainement et mes idées</button></p>' +
+        '<p><label><input type="checkbox" class="sc-ast"' + (S.stock.lire('astuces', true) !== false ? ' checked' : '') + '> Montrer une astuce par jour au démarrage</label></p>';
+      q(c, '.sc-part').onchange = function (ev) { S.stock.ecrire('commun-actif', ev.target.checked); if (ev.target.checked) S.carrefour.relireReglages(); };
+      q(c, '.sc-ent').onclick = function () { var o = {}; c.querySelectorAll('[data-e]').forEach(function (i) { o[i.dataset.e] = i.value.trim(); }); S.stock.ecrire('entete', o); S.notifications.toast('En-tête enregistré pour tous les logiciels', 'ok'); };
+      q(c, '.sc-car').onclick = function () { S.carrefour.ouvrir(); };
+      q(c, '.sc-fen').onclick = function () { S.fenetre.ouvrirDispositions(); };
+      q(c, '.sc-nv').onclick = function () { S.carrefour.montrerNouveautes(true); };
+      q(c, '.sc-pro').onclick = function () { S.carrefour.ouvrirProchainement(); };
+      q(c, '.sc-ast').onchange = function (ev) { S.stock.ecrire('astuces', ev.target.checked); };
     },
     historique: function (c) {
       var j = S.historique.journal().slice(0, 40), co = S.corbeille.liste();
