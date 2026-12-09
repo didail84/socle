@@ -21,7 +21,8 @@ Version **2.0.0** — 3 décembre 2026. Validé par Didier : « Vas-y, fais tout
 | `suivi.js` | hors connexion + file d’attente, statistiques locales, plantages, performances, mode démo, commandes vocales | 2, 10, 15, 27, 53, 54, 59 |
 | `interface.js` | barre d’état et panneau « Réglages communs » | — |
 | `electron/socle-main.js` + bloc de `socle-preload.js` | partie ordinateur : fichiers de sauvegarde, base commune, enregistrer sous, notifications système, liens | — |
-| `tests/banc-socle.js` | banc d’essai : 68 cas, un seul faux bloque la version | 52 |
+| `tests/banc-socle.js` | banc d’essai : 83 cas, un seul faux bloque la version | 52 |
+| `tests/commun/` | **série de tests commune** à copier dans chaque logiciel (voir Historique 3.1.0 et `tests/commun/LISEZMOI.md`) | 52 |
 
 Déjà en place avant le socle 2.0 : contrôle qualité et sources/fraîcheur (point 21), builds GitHub Actions, version Linux (`npm run dist:linux`, point 56).
 
@@ -59,6 +60,12 @@ Déjà en place avant le socle 2.0 : contrôle qualité et sources/fraîcheur (p
 
 ## Historique
 
+- **3.1.0** (2026-12-09) — **Série de tests commune** (liste validée par Didier le 09/12, « Valide tout ») : dossier `tests/commun/`, copié dans chaque logiciel (`tests/`) :
+  `serie-commune.js` (navigateur sans écran : visite automatique de toutes les rubriques, saisies pièges dans chaque champ avec mesure du temps de réponse, sauvegardes aller-retour + anciennes sauvegardes `tests/sauvegardes/*.json`, exports CSV/PDF/JSON, hors ligne, 10 000 éléments, liens entre logiciels, banc interne du logiciel lancé dans la page),
+  `serie_commune.py` (même chose pour les logiciels Python/PySide6, erreurs JavaScript des cartes intégrées comprises), `securite.js` (clés, mots de passe, Electron, failles connues npm/pip, .gitignore),
+  `banc-noeud.js` (banc interne sans fenêtre), `test-du-test.js` (erreurs introduites exprès dans les calculs : le banc doit les voir ; seuil à cliquet, objectif 70 %), `serie.js` (tout dans l'ordre),
+  workflows `serie-commune.yml` (Windows, Mac, Linux + test du test), `codeql.yml`, `dependabot.yml` ; page **SANTE.md** mise à jour chaque jour par `sante/sante.js`.
+  Réglages par logiciel dans `tests/serie.json`. Premiers résultats : 10 défauts réels corrigés (voir les notes de version des logiciels).
 - **3.0.0** (2026-12-05) — « Le Carrefour » (liste validée par Didier le 05/12) : module `carrefour.js` — réglages communs (Documents/Didail/reglages-communs.json : confort, langue, IA, code, profils, en-tête société, niveau, favoris), registre des logiciels (logiciels.json) et lancement d'un autre logiciel, demandes entre logiciels (a-ouvrir.json : ouvrir un chantier, se ranger), Carrefour Ctrl+Maj+K (tuiles, mise à jour disponible, Reprendre, Chercher partout, Nouveautés, Santé), activité et fiche chantier commune (activite.json), presse-papiers chantier (presse-papiers.json), envois entre logiciels (Documents/Didail/Boite/<logiciel>/), Quoi de neuf (conf.nouveautes), Prochainement + votes + Mon idée (idees.json), astuce du jour ; fenêtre : rangement Ctrl+Alt+flèches (IPC socle:ranger), panneaux redimensionnables, dispositions, mode chantier (Ctrl+Alt+M), Ctrl+Maj+1…9 favoris (touche physique, sans conflit AltGr), bouton « ? Pourquoi » (data-pourquoi), niveaux Simple / Détail / Expert (classes sc-niveau-*, éléments .niv-detail / .niv-expert). socle-main : lireCommun/ecrireCommun, deposer/relever/jeter, infoAppli, lancer, ranger, bornes, placer, derniereVersion, espaceDisque, toutCopier. Banc : 83 cas (groupe L). Test croisé Electron Gabion → Roseau (envoi reçu, réglages communs, registre, rangement) réussi.
   Limites : les logiciels en page web (Plan Chantier, Gabarit, Pointage) n'ont pas accès au dossier Documents/Didail : réglages, registre et envois restent locaux (envoi = copie à coller dans Roseau). Détacher un panneau dans une 2ᵉ fenêtre écarté (deux fenêtres écriraient les mêmes données).
 - **2.0.1** (2026-12-04) : le socle ne touche plus au thème ni à la taille du texte du logiciel tant qu’on ne les a pas changés dans les Réglages communs ; styles des éléments « details » et « kbd » limités aux fenêtres du socle.

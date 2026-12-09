@@ -1,0 +1,35 @@
+# Santé des logiciels : chaque jour, rassemble les résultats de tous les tests de tous les logiciels
+# dans SANTE.md (une seule page) et sante/sante.json (lu par Relais et le Carrefour).
+name: Santé des logiciels
+
+on:
+  schedule:
+    - cron: "23 5 * * *"   # chaque matin vers 6 h 23 (heure de Paris)
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Série commune"]
+    types: [completed]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  sante:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Rassembler les résultats
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node sante/sante.js
+      - name: Enregistrer la page Santé
+        run: |
+          git config user.name "Santé des logiciels"
+          git config user.email "actions@github.com"
+          git add SANTE.md sante/sante.json
+          git diff --cached --quiet || git commit -m "Santé des logiciels : mise à jour du $(date +%d/%m/%Y)"
+          git push
