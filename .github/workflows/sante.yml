@@ -6,9 +6,6 @@ on:
   schedule:
     - cron: "23 5 * * *"   # chaque matin vers 6 h 23 (heure de Paris)
   workflow_dispatch:
-  workflow_run:
-    workflows: ["Série commune"]
-    types: [completed]
 
 permissions:
   contents: write
