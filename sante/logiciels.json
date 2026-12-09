@@ -1,24 +1,95 @@
 {
   "proprietaire": "didail84",
   "logiciels": [
-    {"depot": "phytoquant", "nom": "PhytoQuant", "suite": "Chantier"},
-    {"depot": "berge-et-bois", "nom": "Berge & Bois", "suite": "Chantier"},
-    {"depot": "atelier-bois", "nom": "Atelier Bois", "suite": "Chantier"},
-    {"depot": "La-Force-Du-Ruisseau", "nom": "La Force du Ruisseau", "suite": "Chantier"},
-    {"depot": "gabion-calepin-pro", "nom": "Gabion Calepin Pro", "suite": "Chantier"},
-    {"depot": "bassin-metre-pro", "nom": "Bassin Métré Pro", "suite": "Chantier"},
-    {"depot": "plan-chantier", "nom": "Plan Chantier", "suite": "Chantier"},
-    {"depot": "pointage-chantier", "nom": "Pointage chantier", "suite": "Chantier"},
-    {"depot": "devis-global", "nom": "Devis global", "suite": "Chantier"},
-    {"depot": "gestion-affaires", "nom": "Roseau Gestion", "suite": "Chantier"},
-    {"depot": "aquasol", "nom": "AquaSol", "suite": "Chantier"},
-    {"depot": "gabarit-pl", "nom": "Gabarit (poids lourds)", "suite": "Chantier"},
-    {"depot": "vigie-des-risques", "nom": "La Vigie des Risques", "suite": "Savoirs"},
-    {"depot": "trailmaster-pro", "nom": "TrailMaster Pro", "suite": "Trail"},
-    {"depot": "chronoclub", "nom": "ChronoClub", "suite": "Trail"},
-    {"depot": "cine-western", "nom": "Ciné Western", "suite": "Famille"},
-    {"depot": "toons-et-bulles", "nom": "Toons & Bulles", "suite": "Famille"},
-    {"depot": "photomaster", "nom": "PhotoMaster", "suite": "Famille"},
-    {"depot": "socle", "nom": "Socle commun", "suite": "Tous"}
+    {
+      "depot": "phytoquant",
+      "nom": "PhytoQuant",
+      "suite": "Chantier"
+    },
+    {
+      "depot": "berge-et-bois",
+      "nom": "Berge & Bois",
+      "suite": "Chantier"
+    },
+    {
+      "depot": "atelier-bois",
+      "nom": "Atelier Bois",
+      "suite": "Chantier"
+    },
+    {
+      "depot": "La-Force-Du-Ruisseau",
+      "nom": "La Force du Ruisseau",
+      "suite": "Chantier"
+    },
+    {
+      "depot": "gabion-calepin-pro",
+      "nom": "Gabion Calepin Pro",
+      "suite": "Chantier"
+    },
+    {
+      "depot": "bassin-metre-pro",
+      "nom": "Bassin Métré Pro",
+      "suite": "Chantier"
+    },
+    {
+      "depot": "plan-chantier",
+      "nom": "Plan Chantier",
+      "suite": "Chantier"
+    },
+    {
+      "depot": "pointage-chantier",
+      "nom": "Pointage chantier",
+      "suite": "Chantier"
+    },
+    {
+      "depot": "devis-global",
+      "nom": "Devis global",
+      "suite": "Chantier"
+    },
+    {
+      "depot": "gestion-affaires",
+      "nom": "Roseau Gestion",
+      "suite": "Chantier"
+    },
+    {
+      "depot": "aquasol",
+      "nom": "AquaSol",
+      "suite": "Chantier"
+    },
+    {
+      "depot": "gabarit-pl",
+      "nom": "Gabarit (poids lourds)",
+      "suite": "Chantier"
+    },
+    {
+      "depot": "vigie-des-risques",
+      "nom": "La Vigie des Risques",
+      "suite": "Savoirs"
+    },
+    {
+      "depot": "trailmaster-pro",
+      "nom": "TrailMaster Pro",
+      "suite": "Trail"
+    },
+    {
+      "depot": "cine-western",
+      "nom": "Ciné Western",
+      "suite": "Famille"
+    },
+    {
+      "depot": "toons-et-bulles",
+      "nom": "Toons & Bulles",
+      "suite": "Famille"
+    },
+    {
+      "depot": "photomaster",
+      "nom": "PhotoMaster",
+      "suite": "Famille"
+    },
+    {
+      "depot": "socle",
+      "nom": "Socle commun",
+      "suite": "Tous"
+    }
   ]
 }
