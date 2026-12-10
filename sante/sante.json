@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-09T12:31:20.259Z",
+  "date": "2026-12-10T20:57:56.656Z",
   "logiciels": [
     {
       "nom": "PhytoQuant",
@@ -34,9 +34,9 @@
       "suite": "Chantier",
       "lien": "https://github.com/didail84/berge-et-bois",
       "serie": {
-        "etat": "en cours",
-        "icone": "🔄",
-        "date": "2026-12-09T12:11:45Z",
+        "etat": "réussi",
+        "icone": "✅",
+        "date": "2026-12-09T12:35:17Z",
         "lien": "https://github.com/didail84/berge-et-bois/actions/runs/48299067702"
       },
       "qualite": {
@@ -47,7 +47,7 @@
       },
       "systemes": {
         "Linux": "✅",
-        "Mac": "🔄",
+        "Mac": "✅",
         "Windows": "✅",
         "Test du test": "✅"
       },
@@ -61,9 +61,9 @@
       "suite": "Chantier",
       "lien": "https://github.com/didail84/atelier-bois",
       "serie": {
-        "etat": "en cours",
-        "icone": "🔄",
-        "date": "2026-12-09T12:11:41Z",
+        "etat": "réussi",
+        "icone": "✅",
+        "date": "2026-12-09T12:37:23Z",
         "lien": "https://github.com/didail84/atelier-bois/actions/runs/48299054890"
       },
       "qualite": {
@@ -76,7 +76,7 @@
         "Test du test": "✅",
         "Windows": "✅",
         "Linux": "✅",
-        "Mac": "🔄"
+        "Mac": "✅"
       },
       "version": "V2.28.0",
       "publiee": "2026-12-04T10:31:32Z",
@@ -88,9 +88,9 @@
       "suite": "Chantier",
       "lien": "https://github.com/didail84/La-Force-Du-Ruisseau",
       "serie": {
-        "etat": "en cours",
-        "icone": "🔄",
-        "date": "2026-12-09T12:12:04Z",
+        "etat": "réussi",
+        "icone": "✅",
+        "date": "2026-12-09T12:41:05Z",
         "lien": "https://github.com/didail84/La-Force-Du-Ruisseau/actions/runs/48299120656"
       },
       "qualite": {
@@ -100,8 +100,8 @@
         "lien": "https://github.com/didail84/La-Force-Du-Ruisseau/actions/runs/48299120901"
       },
       "systemes": {
-        "Test du test": "🔄",
-        "Mac": "🔄",
+        "Test du test": "✅",
+        "Mac": "✅",
         "Windows": "✅",
         "Linux": "✅"
       },
@@ -115,9 +115,9 @@
       "suite": "Chantier",
       "lien": "https://github.com/didail84/gabion-calepin-pro",
       "serie": {
-        "etat": "en cours",
-        "icone": "🔄",
-        "date": "2026-12-09T12:11:54Z",
+        "etat": "réussi",
+        "icone": "✅",
+        "date": "2026-12-09T12:38:09Z",
         "lien": "https://github.com/didail84/gabion-calepin-pro/actions/runs/48299093806"
       },
       "qualite": {
@@ -127,7 +127,7 @@
         "lien": "https://github.com/didail84/gabion-calepin-pro/actions/runs/48299093435"
       },
       "systemes": {
-        "Mac": "🔄",
+        "Mac": "✅",
         "Test du test": "✅",
         "Windows": "✅",
         "Linux": "✅"
@@ -142,9 +142,9 @@
       "suite": "Chantier",
       "lien": "https://github.com/didail84/bassin-metre-pro",
       "serie": {
-        "etat": "en cours",
-        "icone": "🔄",
-        "date": "2026-12-09T12:11:43Z",
+        "etat": "réussi",
+        "icone": "✅",
+        "date": "2026-12-09T12:34:51Z",
         "lien": "https://github.com/didail84/bassin-metre-pro/actions/runs/48299060677"
       },
       "qualite": {
@@ -157,7 +157,7 @@
         "Test du test": "✅",
         "Windows": "✅",
         "Linux": "✅",
-        "Mac": "🔄"
+        "Mac": "✅"
       },
       "version": "V1.1.0",
       "publiee": "2026-12-04T10:20:22Z",
@@ -169,9 +169,9 @@
       "suite": "Chantier",
       "lien": "https://github.com/didail84/plan-chantier",
       "serie": {
-        "etat": "en cours",
-        "icone": "🔄",
-        "date": "2026-12-09T12:11:58Z",
+        "etat": "réussi",
+        "icone": "✅",
+        "date": "2026-12-09T12:37:17Z",
         "lien": "https://github.com/didail84/plan-chantier/actions/runs/48299103971"
       },
       "qualite": {
@@ -182,7 +182,7 @@
       },
       "systemes": {
         "Test du test": "✅",
-        "Mac": "🔄",
+        "Mac": "✅",
         "Linux": "✅",
         "Windows": "✅"
       },
@@ -223,9 +223,9 @@
       "suite": "Chantier",
       "lien": "https://github.com/didail84/devis-global",
       "serie": {
-        "etat": "en cours",
-        "icone": "🔄",
-        "date": "2026-12-09T12:11:51Z",
+        "etat": "réussi",
+        "icone": "✅",
+        "date": "2026-12-09T12:40:33Z",
         "lien": "https://github.com/didail84/devis-global/actions/runs/48299082937"
       },
       "qualite": {
@@ -238,7 +238,7 @@
         "Test du test": "✅",
         "Linux": "✅",
         "Windows": "✅",
-        "Mac": "🔄"
+        "Mac": "✅"
       },
       "version": "v1.0.0",
       "publiee": "2026-12-04T06:32:58Z",
@@ -250,9 +250,9 @@
       "suite": "Chantier",
       "lien": "https://github.com/didail84/gestion-affaires",
       "serie": {
-        "etat": "en cours",
-        "icone": "🔄",
-        "date": "2026-12-09T12:11:56Z",
+        "etat": "réussi",
+        "icone": "✅",
+        "date": "2026-12-09T12:34:11Z",
         "lien": "https://github.com/didail84/gestion-affaires/actions/runs/48299099454"
       },
       "qualite": {
@@ -263,7 +263,7 @@
       },
       "systemes": {
         "Linux": "✅",
-        "Mac": "🔄",
+        "Mac": "✅",
         "Windows": "✅",
         "Test du test": "✅"
       },
@@ -304,9 +304,9 @@
       "suite": "Chantier",
       "lien": "https://github.com/didail84/gabarit-pl",
       "serie": {
-        "etat": "en cours",
-        "icone": "🔄",
-        "date": "2026-12-09T12:11:52Z",
+        "etat": "réussi",
+        "icone": "✅",
+        "date": "2026-12-09T12:45:15Z",
         "lien": "https://github.com/didail84/gabarit-pl/actions/runs/48299088059"
       },
       "qualite": {
@@ -316,7 +316,7 @@
         "lien": "https://github.com/didail84/gabarit-pl/actions/runs/48299087826"
       },
       "systemes": {
-        "Mac": "🔄",
+        "Mac": "✅",
         "Test du test": "✅",
         "Linux": "✅",
         "Windows": "✅"
@@ -380,20 +380,6 @@
       "releaseControlee": "non"
     },
     {
-      "nom": "ChronoClub",
-      "depot": "didail84/chronoclub",
-      "suite": "Trail",
-      "lien": "https://github.com/didail84/chronoclub",
-      "serie": {
-        "etat": "absent",
-        "icone": "⚪"
-      },
-      "qualite": {
-        "etat": "absent",
-        "icone": "⚪"
-      }
-    },
-    {
       "nom": "Ciné Western",
       "depot": "didail84/cine-western",
       "suite": "Famille",
@@ -426,9 +412,9 @@
       "suite": "Famille",
       "lien": "https://github.com/didail84/toons-et-bulles",
       "serie": {
-        "etat": "en cours",
-        "icone": "🔄",
-        "date": "2026-12-09T12:11:48Z",
+        "etat": "réussi",
+        "icone": "✅",
+        "date": "2026-12-09T12:39:27Z",
         "lien": "https://github.com/didail84/toons-et-bulles/actions/runs/48299077339"
       },
       "qualite": {
@@ -440,7 +426,7 @@
       "systemes": {
         "Test du test": "✅",
         "Windows": "✅",
-        "Mac": "🔄",
+        "Mac": "✅",
         "Linux": "✅"
       },
       "version": "v1.7.1",
@@ -453,9 +439,9 @@
       "suite": "Famille",
       "lien": "https://github.com/didail84/photomaster",
       "serie": {
-        "etat": "en cours",
-        "icone": "🔄",
-        "date": "2026-12-09T12:21:54Z",
+        "etat": "réussi",
+        "icone": "✅",
+        "date": "2026-12-09T12:33:04Z",
         "lien": "https://github.com/didail84/photomaster/actions/runs/48300805049"
       },
       "qualite": {
@@ -467,7 +453,7 @@
       "systemes": {
         "Test du test": "✅",
         "Windows": "✅",
-        "Mac": "🔄",
+        "Mac": "✅",
         "Linux": "✅"
       },
       "version": "V3.2.0",
@@ -486,8 +472,8 @@
       "qualite": {
         "etat": "réussi",
         "icone": "✅",
-        "date": "2026-12-09T12:24:01Z",
-        "lien": "https://github.com/didail84/socle/actions/runs/48300800674"
+        "date": "2026-12-09T12:55:09Z",
+        "lien": "https://github.com/didail84/socle/actions/runs/48306607403"
       }
     }
   ]
