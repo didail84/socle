@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-10T20:57:56.656Z",
+  "date": "2026-12-11T22:03:00.129Z",
   "logiciels": [
     {
       "nom": "PhytoQuant",
@@ -7,22 +7,22 @@
       "suite": "Chantier",
       "lien": "https://github.com/didail84/phytoquant",
       "serie": {
-        "etat": "réussi",
-        "icone": "✅",
-        "date": "2026-12-09T12:17:56Z",
-        "lien": "https://github.com/didail84/phytoquant/actions/runs/48297646418"
+        "etat": "failure",
+        "icone": "❌",
+        "date": "2026-12-11T17:32:16Z",
+        "lien": "https://github.com/didail84/phytoquant/actions/runs/48833648897"
       },
       "qualite": {
         "etat": "réussi",
         "icone": "✅",
-        "date": "2026-12-09T12:18:01Z",
-        "lien": "https://github.com/didail84/phytoquant/actions/runs/48297646501"
+        "date": "2026-12-11T17:13:27Z",
+        "lien": "https://github.com/didail84/phytoquant/actions/runs/48833649030"
       },
       "systemes": {
-        "Mac": "✅",
         "Test du test": "✅",
         "Linux": "✅",
-        "Windows": "✅"
+        "Windows": "✅",
+        "Mac": "❌"
       },
       "version": "V3.1.0",
       "publiee": "2026-12-04T10:25:57Z",
@@ -36,20 +36,20 @@
       "serie": {
         "etat": "réussi",
         "icone": "✅",
-        "date": "2026-12-09T12:35:17Z",
-        "lien": "https://github.com/didail84/berge-et-bois/actions/runs/48299067702"
+        "date": "2026-12-11T17:28:13Z",
+        "lien": "https://github.com/didail84/berge-et-bois/actions/runs/48835480517"
       },
       "qualite": {
         "etat": "réussi",
         "icone": "✅",
-        "date": "2026-12-09T12:18:31Z",
-        "lien": "https://github.com/didail84/berge-et-bois/actions/runs/48299067901"
+        "date": "2026-12-11T17:22:43Z",
+        "lien": "https://github.com/didail84/berge-et-bois/actions/runs/48835480334"
       },
       "systemes": {
-        "Linux": "✅",
-        "Mac": "✅",
+        "Test du test": "✅",
         "Windows": "✅",
-        "Test du test": "✅"
+        "Linux": "✅",
+        "Mac": "✅"
       },
       "version": "v1.3.0",
       "publiee": "2026-12-04T14:05:46Z",
@@ -63,14 +63,14 @@
       "serie": {
         "etat": "réussi",
         "icone": "✅",
-        "date": "2026-12-09T12:37:23Z",
-        "lien": "https://github.com/didail84/atelier-bois/actions/runs/48299054890"
+        "date": "2026-12-11T17:48:09Z",
+        "lien": "https://github.com/didail84/atelier-bois/actions/runs/48836575423"
       },
       "qualite": {
         "etat": "réussi",
         "icone": "✅",
-        "date": "2026-12-09T12:24:35Z",
-        "lien": "https://github.com/didail84/atelier-bois/actions/runs/48299054687"
+        "date": "2026-12-11T17:28:21Z",
+        "lien": "https://github.com/didail84/atelier-bois/actions/runs/48836575590"
       },
       "systemes": {
         "Test du test": "✅",
@@ -90,19 +90,19 @@
       "serie": {
         "etat": "réussi",
         "icone": "✅",
-        "date": "2026-12-09T12:41:05Z",
-        "lien": "https://github.com/didail84/La-Force-Du-Ruisseau/actions/runs/48299120656"
+        "date": "2026-12-11T17:45:59Z",
+        "lien": "https://github.com/didail84/La-Force-Du-Ruisseau/actions/runs/48835543374"
       },
       "qualite": {
         "etat": "réussi",
         "icone": "✅",
-        "date": "2026-12-09T12:20:09Z",
-        "lien": "https://github.com/didail84/La-Force-Du-Ruisseau/actions/runs/48299120901"
+        "date": "2026-12-11T17:24:52Z",
+        "lien": "https://github.com/didail84/La-Force-Du-Ruisseau/actions/runs/48835543441"
       },
       "systemes": {
+        "Windows": "✅",
         "Test du test": "✅",
         "Mac": "✅",
-        "Windows": "✅",
         "Linux": "✅"
       },
       "version": "v2.3.0",
@@ -117,20 +117,20 @@
       "serie": {
         "etat": "réussi",
         "icone": "✅",
-        "date": "2026-12-09T12:38:09Z",
-        "lien": "https://github.com/didail84/gabion-calepin-pro/actions/runs/48299093806"
+        "date": "2026-12-11T17:34:58Z",
+        "lien": "https://github.com/didail84/gabion-calepin-pro/actions/runs/48835495573"
       },
       "qualite": {
         "etat": "réussi",
         "icone": "✅",
-        "date": "2026-12-09T12:22:05Z",
-        "lien": "https://github.com/didail84/gabion-calepin-pro/actions/runs/48299093435"
+        "date": "2026-12-11T17:23:48Z",
+        "lien": "https://github.com/didail84/gabion-calepin-pro/actions/runs/48835495625"
       },
       "systemes": {
-        "Mac": "✅",
         "Test du test": "✅",
-        "Windows": "✅",
-        "Linux": "✅"
+        "Mac": "✅",
+        "Linux": "✅",
+        "Windows": "✅"
       },
       "version": "V2.4.1",
       "publiee": "2026-12-04T10:22:02Z",
@@ -144,20 +144,20 @@
       "serie": {
         "etat": "réussi",
         "icone": "✅",
-        "date": "2026-12-09T12:34:51Z",
-        "lien": "https://github.com/didail84/bassin-metre-pro/actions/runs/48299060677"
+        "date": "2026-12-11T17:34:35Z",
+        "lien": "https://github.com/didail84/bassin-metre-pro/actions/runs/48835487365"
       },
       "qualite": {
         "etat": "réussi",
         "icone": "✅",
-        "date": "2026-12-09T12:18:00Z",
-        "lien": "https://github.com/didail84/bassin-metre-pro/actions/runs/48299060645"
+        "date": "2026-12-11T17:22:42Z",
+        "lien": "https://github.com/didail84/bassin-metre-pro/actions/runs/48835487418"
       },
       "systemes": {
-        "Test du test": "✅",
         "Windows": "✅",
+        "Mac": "✅",
         "Linux": "✅",
-        "Mac": "✅"
+        "Test du test": "✅"
       },
       "version": "V1.1.0",
       "publiee": "2026-12-04T10:20:22Z",
@@ -169,22 +169,22 @@
       "suite": "Chantier",
       "lien": "https://github.com/didail84/plan-chantier",
       "serie": {
-        "etat": "réussi",
-        "icone": "✅",
-        "date": "2026-12-09T12:37:17Z",
-        "lien": "https://github.com/didail84/plan-chantier/actions/runs/48299103971"
+        "etat": "failure",
+        "icone": "❌",
+        "date": "2026-12-11T17:42:39Z",
+        "lien": "https://github.com/didail84/plan-chantier/actions/runs/48835512957"
       },
       "qualite": {
         "etat": "réussi",
         "icone": "✅",
-        "date": "2026-12-09T12:18:19Z",
-        "lien": "https://github.com/didail84/plan-chantier/actions/runs/48299104141"
+        "date": "2026-12-11T17:22:44Z",
+        "lien": "https://github.com/didail84/plan-chantier/actions/runs/48835513038"
       },
       "systemes": {
         "Test du test": "✅",
-        "Mac": "✅",
-        "Linux": "✅",
-        "Windows": "✅"
+        "Mac": "❌",
+        "Windows": "✅",
+        "Linux": "✅"
       },
       "version": "V3.4.0",
       "publiee": "2026-12-04T10:27:32Z",
@@ -196,22 +196,22 @@
       "suite": "Chantier",
       "lien": "https://github.com/didail84/pointage-chantier",
       "serie": {
-        "etat": "réussi",
-        "icone": "✅",
-        "date": "2026-12-09T12:24:10Z",
-        "lien": "https://github.com/didail84/pointage-chantier/actions/runs/48299109177"
+        "etat": "failure",
+        "icone": "❌",
+        "date": "2026-12-11T17:47:18Z",
+        "lien": "https://github.com/didail84/pointage-chantier/actions/runs/48835529069"
       },
       "qualite": {
         "etat": "réussi",
         "icone": "✅",
-        "date": "2026-12-09T12:17:36Z",
-        "lien": "https://github.com/didail84/pointage-chantier/actions/runs/48299109012"
+        "date": "2026-12-11T17:23:57Z",
+        "lien": "https://github.com/didail84/pointage-chantier/actions/runs/48835529184"
       },
       "systemes": {
         "Test du test": "✅",
-        "Mac": "✅",
-        "Windows": "✅",
-        "Linux": "✅"
+        "Mac": "❌",
+        "Linux": "✅",
+        "Windows": "✅"
       },
       "version": "V1.2.0",
       "publiee": "2026-12-04T07:43:45Z",
@@ -225,20 +225,20 @@
       "serie": {
         "etat": "réussi",
         "icone": "✅",
-        "date": "2026-12-09T12:40:33Z",
-        "lien": "https://github.com/didail84/devis-global/actions/runs/48299082937"
+        "date": "2026-12-11T17:38:37Z",
+        "lien": "https://github.com/didail84/devis-global/actions/runs/48835550868"
       },
       "qualite": {
         "etat": "réussi",
         "icone": "✅",
-        "date": "2026-12-09T12:16:34Z",
-        "lien": "https://github.com/didail84/devis-global/actions/runs/48299082538"
+        "date": "2026-12-11T17:24:45Z",
+        "lien": "https://github.com/didail84/devis-global/actions/runs/48835550692"
       },
       "systemes": {
-        "Test du test": "✅",
         "Linux": "✅",
+        "Mac": "✅",
         "Windows": "✅",
-        "Mac": "✅"
+        "Test du test": "✅"
       },
       "version": "v1.0.0",
       "publiee": "2026-12-04T06:32:58Z",
@@ -250,22 +250,22 @@
       "suite": "Chantier",
       "lien": "https://github.com/didail84/gestion-affaires",
       "serie": {
-        "etat": "réussi",
-        "icone": "✅",
-        "date": "2026-12-09T12:34:11Z",
-        "lien": "https://github.com/didail84/gestion-affaires/actions/runs/48299099454"
+        "etat": "failure",
+        "icone": "❌",
+        "date": "2026-12-11T17:39:36Z",
+        "lien": "https://github.com/didail84/gestion-affaires/actions/runs/48835470540"
       },
       "qualite": {
         "etat": "réussi",
         "icone": "✅",
-        "date": "2026-12-09T12:22:57Z",
-        "lien": "https://github.com/didail84/gestion-affaires/actions/runs/48299099219"
+        "date": "2026-12-11T17:22:54Z",
+        "lien": "https://github.com/didail84/gestion-affaires/actions/runs/48835470699"
       },
       "systemes": {
-        "Linux": "✅",
-        "Mac": "✅",
+        "Test du test": "✅",
         "Windows": "✅",
-        "Test du test": "✅"
+        "Linux": "✅",
+        "Mac": "❌"
       },
       "version": "V1.4.0",
       "publiee": "2026-12-04T10:18:09Z",
@@ -279,20 +279,20 @@
       "serie": {
         "etat": "réussi",
         "icone": "✅",
-        "date": "2026-12-09T12:19:45Z",
-        "lien": "https://github.com/didail84/aquasol/actions/runs/48299048417"
+        "date": "2026-12-11T17:36:05Z",
+        "lien": "https://github.com/didail84/aquasol/actions/runs/48835505554"
       },
       "qualite": {
         "etat": "réussi",
         "icone": "✅",
-        "date": "2026-12-09T12:18:16Z",
-        "lien": "https://github.com/didail84/aquasol/actions/runs/48299047837"
+        "date": "2026-12-11T17:24:06Z",
+        "lien": "https://github.com/didail84/aquasol/actions/runs/48835505822"
       },
       "systemes": {
-        "Test du test": "✅",
+        "Windows": "✅",
         "Mac": "✅",
-        "Linux": "✅",
-        "Windows": "✅"
+        "Test du test": "✅",
+        "Linux": "✅"
       },
       "version": "V2.2.0",
       "publiee": "2026-12-04T10:06:44Z",
@@ -306,20 +306,20 @@
       "serie": {
         "etat": "réussi",
         "icone": "✅",
-        "date": "2026-12-09T12:45:15Z",
-        "lien": "https://github.com/didail84/gabarit-pl/actions/runs/48299088059"
+        "date": "2026-12-11T17:39:40Z",
+        "lien": "https://github.com/didail84/gabarit-pl/actions/runs/48835520384"
       },
       "qualite": {
         "etat": "réussi",
         "icone": "✅",
-        "date": "2026-12-09T12:18:29Z",
-        "lien": "https://github.com/didail84/gabarit-pl/actions/runs/48299087826"
+        "date": "2026-12-11T17:24:25Z",
+        "lien": "https://github.com/didail84/gabarit-pl/actions/runs/48835520387"
       },
       "systemes": {
-        "Mac": "✅",
         "Test du test": "✅",
         "Linux": "✅",
-        "Windows": "✅"
+        "Windows": "✅",
+        "Mac": "✅"
       },
       "version": "v2.3.0",
       "publiee": "2026-12-04T14:19:56Z",
@@ -333,20 +333,20 @@
       "serie": {
         "etat": "réussi",
         "icone": "✅",
-        "date": "2026-12-09T12:30:37Z",
-        "lien": "https://github.com/didail84/vigie-des-risques/actions/runs/48299114647"
+        "date": "2026-12-11T17:30:50Z",
+        "lien": "https://github.com/didail84/vigie-des-risques/actions/runs/48835537458"
       },
       "qualite": {
         "etat": "réussi",
         "icone": "✅",
-        "date": "2026-12-09T12:24:46Z",
-        "lien": "https://github.com/didail84/vigie-des-risques/actions/runs/48299114713"
+        "date": "2026-12-11T17:24:40Z",
+        "lien": "https://github.com/didail84/vigie-des-risques/actions/runs/48835537467"
       },
       "systemes": {
+        "Test du test": "✅",
         "Linux": "✅",
-        "Windows": "✅",
         "Mac": "✅",
-        "Test du test": "✅"
+        "Windows": "✅"
       },
       "version": "v2.1.0",
       "publiee": "2026-12-04T15:32:44Z",
@@ -360,20 +360,20 @@
       "serie": {
         "etat": "réussi",
         "icone": "✅",
-        "date": "2026-12-09T12:25:00Z",
-        "lien": "https://github.com/didail84/trailmaster-pro/actions/runs/48297657080"
+        "date": "2026-12-11T17:29:20Z",
+        "lien": "https://github.com/didail84/trailmaster-pro/actions/runs/48833663941"
       },
       "qualite": {
         "etat": "réussi",
         "icone": "✅",
-        "date": "2026-12-09T12:08:42Z",
-        "lien": "https://github.com/didail84/trailmaster-pro/actions/runs/48297657418"
+        "date": "2026-12-11T17:14:01Z",
+        "lien": "https://github.com/didail84/trailmaster-pro/actions/runs/48833663952"
       },
       "systemes": {
         "Test du test": "✅",
+        "Mac": "✅",
         "Linux": "✅",
-        "Windows": "✅",
-        "Mac": "✅"
+        "Windows": "✅"
       },
       "version": "V99",
       "publiee": "2026-10-20T05:35:34Z",
@@ -387,19 +387,19 @@
       "serie": {
         "etat": "réussi",
         "icone": "✅",
-        "date": "2026-12-09T12:29:14Z",
-        "lien": "https://github.com/didail84/cine-western/actions/runs/48299072504"
+        "date": "2026-12-11T17:14:31Z",
+        "lien": "https://github.com/didail84/cine-western/actions/runs/48833671637"
       },
       "qualite": {
         "etat": "réussi",
         "icone": "✅",
-        "date": "2026-12-09T12:13:49Z",
-        "lien": "https://github.com/didail84/cine-western/actions/runs/48299072396"
+        "date": "2026-12-11T17:13:09Z",
+        "lien": "https://github.com/didail84/cine-western/actions/runs/48833671744"
       },
       "systemes": {
+        "Test du test": "✅",
         "Mac": "✅",
         "Windows": "✅",
-        "Test du test": "✅",
         "Linux": "✅"
       },
       "version": "V1.0.0",
@@ -414,20 +414,20 @@
       "serie": {
         "etat": "réussi",
         "icone": "✅",
-        "date": "2026-12-09T12:39:27Z",
-        "lien": "https://github.com/didail84/toons-et-bulles/actions/runs/48299077339"
+        "date": "2026-12-11T17:15:57Z",
+        "lien": "https://github.com/didail84/toons-et-bulles/actions/runs/48833681181"
       },
       "qualite": {
         "etat": "réussi",
         "icone": "✅",
-        "date": "2026-12-09T12:18:25Z",
-        "lien": "https://github.com/didail84/toons-et-bulles/actions/runs/48299077151"
+        "date": "2026-12-11T17:14:13Z",
+        "lien": "https://github.com/didail84/toons-et-bulles/actions/runs/48833681061"
       },
       "systemes": {
         "Test du test": "✅",
-        "Windows": "✅",
         "Mac": "✅",
-        "Linux": "✅"
+        "Linux": "✅",
+        "Windows": "✅"
       },
       "version": "v1.7.1",
       "publiee": "2026-10-14T16:01:39Z",
@@ -441,20 +441,20 @@
       "serie": {
         "etat": "réussi",
         "icone": "✅",
-        "date": "2026-12-09T12:33:04Z",
-        "lien": "https://github.com/didail84/photomaster/actions/runs/48300805049"
+        "date": "2026-12-11T17:15:10Z",
+        "lien": "https://github.com/didail84/photomaster/actions/runs/48833656052"
       },
       "qualite": {
         "etat": "réussi",
         "icone": "✅",
-        "date": "2026-12-09T12:25:38Z",
-        "lien": "https://github.com/didail84/photomaster/actions/runs/48300805148"
+        "date": "2026-12-11T17:15:31Z",
+        "lien": "https://github.com/didail84/photomaster/actions/runs/48833656090"
       },
       "systemes": {
         "Test du test": "✅",
-        "Windows": "✅",
         "Mac": "✅",
-        "Linux": "✅"
+        "Linux": "✅",
+        "Windows": "✅"
       },
       "version": "V3.2.0",
       "publiee": "2026-12-04T10:32:57Z",
@@ -472,8 +472,8 @@
       "qualite": {
         "etat": "réussi",
         "icone": "✅",
-        "date": "2026-12-09T12:55:09Z",
-        "lien": "https://github.com/didail84/socle/actions/runs/48306607403"
+        "date": "2026-12-11T17:12:41Z",
+        "lien": "https://github.com/didail84/socle/actions/runs/48833640650"
       }
     }
   ]
