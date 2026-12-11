@@ -1,11 +1,11 @@
 {
   "name": "socle",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "description": "Socle commun des logiciels de Didier Beltran : sauvegardes, historique, recherche, IA, profils, sécurité, exports, mode démo…",
   "author": {
     "name": "Didier Beltran"
   },
-  "license": "MIT",
+  "license": "UNLICENSED",
   "private": true,
   "scripts": {
     "build": "node construire.js",

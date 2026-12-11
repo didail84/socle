@@ -60,6 +60,7 @@ Déjà en place avant le socle 2.0 : contrôle qualité et sources/fraîcheur (p
 
 ## Historique
 
+- **3.2.0** (2026-12-11) — **Mention de propriété** (demandée et validée par Didier le 11/12) : `S.mention` (interface.js) place « © DIDIER BELTRAN — Toute reproduction et modification du logiciel est interdite. » dans la barre du bas (S.conf.mentionDans, sinon .sc-barre, sinon la barre d'état du logiciel, sinon une ligne fine en bas de la fenêtre) ; version courte si la barre est étroite, ligne au-dessus de la barre si elle est pleine ; replacée automatiquement si l'affichage est redessiné ; aussi dans « À propos ». Logiciels Python : constante `MENTION` dans socle.py + étiquette permanente de la barre d'état. Licence de tous les dépôts : tous droits réservés (`LICENSE`, `"license": "UNLICENSED"`). Banc : 84 cas (M1).
 - **3.1.0** (2026-12-09) — **Série de tests commune** (liste validée par Didier le 09/12, « Valide tout ») : dossier `tests/commun/`, copié dans chaque logiciel (`tests/`) :
   `serie-commune.js` (navigateur sans écran : visite automatique de toutes les rubriques, saisies pièges dans chaque champ avec mesure du temps de réponse, sauvegardes aller-retour + anciennes sauvegardes `tests/sauvegardes/*.json`, exports CSV/PDF/JSON, hors ligne, 10 000 éléments, liens entre logiciels, banc interne du logiciel lancé dans la page),
   `serie_commune.py` (même chose pour les logiciels Python/PySide6, erreurs JavaScript des cartes intégrées comprises), `securite.js` (clés, mots de passe, Electron, failles connues npm/pip, .gitignore),

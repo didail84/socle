@@ -20,7 +20,7 @@
   };
 
   var S = racine.Socle || {};
-  S.version = '3.0.0';
+  S.version = '3.2.0';
   S.SUITES = SUITES;
   S.conf = S.conf || {logiciel: 'Logiciel', version: '0.0.0', suite: 'chantier', cles: [], prefixe: '', depot: '', pont: null};
   S.aDom = typeof document !== 'undefined' && typeof window !== 'undefined';
@@ -140,7 +140,7 @@
     }
     S._debut = S._debut || Date.now();
     var modules = ['plantages', 'traduction', 'accessibilite', 'profils', 'securite', 'historique', 'corbeille',
-      'sauvegarde', 'horsligne', 'notifications', 'recherche', 'favoris', 'usage', 'badges', 'aide', 'ia', 'base', 'demo', 'perf', 'voix', 'carrefour'];
+      'sauvegarde', 'horsligne', 'notifications', 'recherche', 'favoris', 'usage', 'badges', 'aide', 'ia', 'base', 'demo', 'perf', 'voix', 'carrefour', 'mention'];
     modules.forEach(function (m) {
       if (S[m] && typeof S[m]._init === 'function') {
         try { S[m]._init(); } catch (e) { if (S.plantages) S.plantages.noter(e, 'démarrage ' + m); }
