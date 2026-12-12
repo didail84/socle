@@ -61,8 +61,45 @@
     };
   };
 
+  /* (3.3) Données hors du stockage habituel (IndexedDB…) : S.conf.extras = {nom: {lire: async () => valeur, ecrire: async (valeur) => …}} */
+  B._lireExtras = async function () {
+    var x = S.conf.extras, r = {}, n = 0;
+    if (!x) return null;
+    for (var k in x) { try { var v = await x[k].lire(); if (v !== undefined) { r[k] = v; n++; } } catch (e) { if (S.plantages) S.plantages.noter(e, 'sauvegarde ' + k); } }
+    return n ? r : null;
+  };
+  /* Raccourci : inclure tout un magasin IndexedDB (clé → valeur) dans les sauvegardes */
+  B.extraIndexedDB = function (nomBase, magasin) {
+    function ouvrir() { return new Promise(function (ok, ko) { var r = indexedDB.open(nomBase); r.onupgradeneeded = function () { if (!r.result.objectStoreNames.contains(magasin)) r.result.createObjectStore(magasin); }; r.onsuccess = function () { ok(r.result); }; r.onerror = function () { ko(r.error); }; }); }
+    return {
+      lire: function () {
+        if (typeof indexedDB === 'undefined') return Promise.resolve(undefined);
+        return ouvrir().then(function (db) { return new Promise(function (ok, ko) {
+          if (!db.objectStoreNames.contains(magasin)) { db.close(); return ok(undefined); }
+          var t = db.transaction(magasin, 'readonly'), st = t.objectStore(magasin), out = {}, cur = st.openCursor();
+          cur.onsuccess = function () { var c = cur.result; if (c) { out[String(c.key)] = c.value; c.continue(); } };
+          t.oncomplete = function () { db.close(); ok(Object.keys(out).length ? out : undefined); }; t.onerror = function () { db.close(); ko(t.error); };
+        }); });
+      },
+      ecrire: function (valeurs) {
+        if (typeof indexedDB === 'undefined' || !valeurs) return Promise.resolve();
+        return ouvrir().then(function (db) { return new Promise(function (ok, ko) {
+          var t = db.transaction(magasin, 'readwrite'), st = t.objectStore(magasin);
+          st.clear(); Object.keys(valeurs).forEach(function (k) { st.put(valeurs[k], k); });
+          t.oncomplete = function () { db.close(); ok(); }; t.onerror = function () { db.close(); ko(t.error); };
+        }); });
+      }
+    };
+  };
+  B._ecrireExtras = async function (extras) {
+    var x = S.conf.extras;
+    if (!x || !extras) return;
+    for (var k in extras) if (x[k] && x[k].ecrire) await x[k].ecrire(extras[k]);
+  };
   B.sauvegarder = async function (raison) {
     var inst = B.instantane(raison);
+    var ex = await B._lireExtras();
+    if (ex) { inst.extras = ex; inst.meta.extras = Object.keys(ex); }
     var texte = JSON.stringify(inst);
     inst.meta.taille = texte.length;
     await cible().ecrire(inst.meta, texte);
@@ -105,7 +142,9 @@
     var texte = await cible().lire(id);
     if (!texte) throw new Error('Sauvegarde introuvable');
     await B.sauvegarder('avant-restauration');
-    B._appliquer(JSON.parse(texte));
+    var inst = JSON.parse(texte);
+    B._appliquer(inst);
+    await B._ecrireExtras(inst.extras);
     if (typeof S.conf.recharger === 'function') S.conf.recharger(); else if (S.aDom) racine.location.reload();
     return true;
   };
@@ -113,6 +152,8 @@
   /* ---------- Fichier à emporter (format ouvert) ---------- */
   B.exporterTexte = async function (motDePasse) {
     var inst = B.instantane('export');
+    var ex = await B._lireExtras();
+    if (ex) { inst.extras = ex; inst.meta.extras = Object.keys(ex); }
     if (motDePasse) {
       var p = await S.securite.chiffrer(JSON.stringify(inst), motDePasse);
       p.format = FORMAT; p.meta = inst.meta;
@@ -128,6 +169,7 @@
     }
     await B.sauvegarder('avant-restauration');
     B._appliquer(o);
+    await B._ecrireExtras(o.extras);
     return o.meta;
   };
   B.exporterFichier = async function (motDePasse) {

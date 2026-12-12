@@ -230,6 +230,13 @@
       x.textContent = S.mention.TEXTE;
       return x;
     },
+    /* Groupe « mention + boutons 📤 🖨 📎 » (3.3) */
+    _groupe: function () {
+      var g = document.createElement('span'); g.className = 'sc-pied-groupe';
+      if (S.partage && S.partage.outils) g.appendChild(S.partage.outils());
+      var m = S.mention._el(); g.appendChild(m); S.mention._m = m;
+      return g;
+    },
     _cible: function () {
       var c = S.conf.mentionDans && document.querySelector(S.conf.mentionDans);
       if (c) return c;
@@ -244,52 +251,44 @@
     },
     /* Texte complet si la place suffit, sinon version courte qui ne se coupe pas. */
     _ajuster: function (m) {
-      if (!m.isConnected) return;
+      if (!m || !m.isConnected) return;
       m.classList.remove('sc-mention-court'); m.textContent = S.mention.TEXTE;
       if (m.scrollWidth > m.clientWidth + 1 || m.clientWidth === 0) {
         m.classList.add('sc-mention-court'); m.textContent = S.mention.COURT;
       }
     },
-    _tient: function (m, cible) {
-      var r = m.getBoundingClientRect(), c = cible.getBoundingClientRect();
-      return r.width > 20 && r.right <= Math.min(c.right, window.innerWidth || c.right) + 1 && m.scrollWidth <= m.clientWidth + 1;
+    _tient: function (g, cible) {
+      var r = g.getBoundingClientRect(), c = cible.getBoundingClientRect(), m = g.querySelector('.sc-mention');
+      return r.width > 20 && r.right <= Math.min(c.right, window.innerWidth || c.right) + 1 && (!m || m.scrollWidth <= m.clientWidth + 1);
     },
+    _hauteurAuDessus: function (cible) { return Math.max(0, Math.round((window.innerHeight || 0) - cible.getBoundingClientRect().top)) + 'px'; },
     placer: function (force) {
       if (!S.aDom || !document.body) return;
-      /* chemin rapide (sans mesure de la page) : la mention est toujours à sa place */
-      var c0 = S.mention._cibleEl, m0 = S.mention._m;
-      if (!force && c0 && m0 && c0.isConnected && m0.isConnected &&
-          (c0.contains(m0) || (m0.classList.contains('sc-mention-seule') && S.mention._plein === c0)) &&
+      var g0 = S.mention._g, c0 = S.mention._cibleEl;
+      /* chemin rapide (sans mesure de la page) : tout est déjà à sa place */
+      if (!force && g0 && g0.isConnected && document.querySelectorAll('.sc-pied-groupe').length === 1 &&
+          (c0 ? c0.isConnected && (c0.contains(g0) || (g0.classList.contains('sc-mention-seule') && S.mention._plein === c0)) : g0.classList.contains('sc-mention-seule')) &&
           !(S.conf.mentionDans && document.querySelector(S.conf.mentionDans) !== c0)) return;
-      var deja = document.querySelectorAll('.sc-mention'), cible = S.mention._cible();
+      var cible = S.mention._cible();
       S.mention._cibleEl = cible;
+      Array.prototype.forEach.call(document.querySelectorAll('.sc-pied-groupe, .sc-mention'), function (x) { if (x.parentNode) x.remove(); });
+      var g = S.mention._groupe(); S.mention._g = g;
       if (cible) {
-        if (deja.length === 1 && deja[0].classList.contains('sc-mention-seule') && S.mention._plein === cible) {
-          S.mention._m = deja[0];
-          deja[0].style.bottom = Math.max(0, Math.round((window.innerHeight || 0) - cible.getBoundingClientRect().top)) + 'px';
-          return;
-        }
-        if (deja.length === 1 && cible.contains(deja[0])) { S.mention._m = deja[0]; S.mention._ajuster(deja[0]); if (S.mention._tient(deja[0], cible)) return; }
-        else {
-          Array.prototype.forEach.call(deja, function (x) { x.remove(); });
-          var m = S.mention._el(), v = cible.querySelector('.sc-version'); S.mention._m = m;
-          if (v) cible.insertBefore(m, v); else cible.appendChild(m);
-          document.documentElement.classList.remove('sc-avec-mention');
-          S.mention._ajuster(m);
-          if (S.mention._tient(m, cible)) return;
-        }
+        var v = cible.querySelector('.sc-version');
+        if (v) cible.insertBefore(g, v); else cible.appendChild(g);
+        document.documentElement.classList.remove('sc-avec-mention');
+        S.mention._ajuster(S.mention._m);
+        if (S.mention._tient(g, cible)) { S.mention._plein = null; return; }
         /* barre trop pleine : ligne fine juste au-dessus de la barre */
-        Array.prototype.forEach.call(document.querySelectorAll('.sc-mention'), function (x) { x.remove(); });
-        S.mention._plein = cible;
-        var au = S.mention._el(); au.classList.add('sc-mention-seule'); S.mention._m = au;
-        au.style.bottom = Math.max(0, Math.round((window.innerHeight || 0) - cible.getBoundingClientRect().top)) + 'px';
-        document.body.appendChild(au);
+        g.remove(); g.classList.add('sc-mention-seule'); S.mention._plein = cible;
+        g.style.bottom = S.mention._hauteurAuDessus(cible);
+        document.body.appendChild(g);
+        S.mention._ajuster(S.mention._m);
       } else {
-        if (deja.length === 1 && deja[0].classList.contains('sc-mention-seule')) { S.mention._m = deja[0]; return; }
-        Array.prototype.forEach.call(deja, function (x) { x.remove(); });
-        var l = S.mention._el(); l.classList.add('sc-mention-seule'); S.mention._m = l;
-        document.body.appendChild(l);
+        g.classList.add('sc-mention-seule'); g.style.bottom = '';
+        document.body.appendChild(g);
         document.documentElement.classList.add('sc-avec-mention');
+        S.mention._ajuster(S.mention._m);
       }
     },
     _init: function () {
@@ -297,9 +296,9 @@
       var attente = null;
       function plus_tard() { if (attente) return; attente = setTimeout(function () { attente = null; S.mention.placer(); }, 150); }
       function go() {
-        S.mention.placer();
+        S.mention.placer(true);
         try { new MutationObserver(function (l) {
-          for (var i = 0; i < l.length; i++) { var t = l[i].target; if (!(t.classList && (t.classList.contains('sc-mention')))) { plus_tard(); return; } }
+          for (var i = 0; i < l.length; i++) { var t = l[i].target; if (!(t.closest && t.closest('.sc-pied-groupe'))) { plus_tard(); return; } }
         }).observe(document.body, {childList: true, subtree: true}); } catch (e) { /* vieux moteur : placement unique */ }
         setTimeout(function () { S.mention.placer(true); }, 1500);
         window.addEventListener('resize', function () { S.mention._plein = null; clearTimeout(S.mention._rz); S.mention._rz = setTimeout(function () { S.mention.placer(true); }, 200); });
@@ -307,5 +306,6 @@
       if (document.body) setTimeout(go, 0); else document.addEventListener('DOMContentLoaded', go);
     }
   };
+
   S.ui._vues = VUES;
 })(typeof window !== 'undefined' ? window : globalThis);
