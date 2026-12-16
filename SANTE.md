@@ -1,6 +1,6 @@
 # Santé des logiciels
 
-_Mis à jour le 16/12/2026 02:18:09 — 10 logiciel(s) sur 18 avec la série commune au vert._
+_Mis à jour le 16/12/2026 17:02:34 — 10 logiciel(s) sur 18 avec la série commune au vert._
 
 | Logiciel | Suite | Série commune | Windows | Mac | Linux | Test du test | Contrôle qualité | Dernière version |
 |---|---|---|---|---|---|---|---|---|
