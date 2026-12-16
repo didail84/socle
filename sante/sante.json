@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-14T22:49:36.769Z",
+  "date": "2026-12-16T01:18:09.542Z",
   "logiciels": [
     {
       "nom": "PhytoQuant",
@@ -358,26 +358,13 @@
       "suite": "Trail",
       "lien": "https://github.com/didail84/trailmaster-pro",
       "serie": {
-        "etat": "failure",
-        "icone": "❌",
-        "date": "2026-12-14T21:56:37Z",
-        "lien": "https://github.com/didail84/trailmaster-pro/actions/runs/49390781641"
+        "etat": "absent",
+        "icone": "⚪"
       },
       "qualite": {
-        "etat": "réussi",
-        "icone": "✅",
-        "date": "2026-12-12T21:04:21Z",
-        "lien": "https://github.com/didail84/trailmaster-pro/actions/runs/49025563044"
-      },
-      "systemes": {
-        "Test du test": "✅",
-        "Windows": "✅",
-        "Linux": "❌",
-        "Mac": "❌"
-      },
-      "version": "V99",
-      "publiee": "2026-10-20T05:35:34Z",
-      "releaseControlee": "non"
+        "etat": "absent",
+        "icone": "⚪"
+      }
     },
     {
       "nom": "Ciné Western",
