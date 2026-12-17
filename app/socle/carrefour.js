@@ -39,7 +39,7 @@
   };
 
   /* ================= Réglages communs ================= */
-  var PARTAGES = ['confort', 'langue', 'ia', 'verrou', 'profils', 'entete', 'niveau', 'favoris-logiciels', 'astuces'];
+  var PARTAGES = ['confort', 'langue', 'ia', 'verrou', 'profils', 'entete', 'niveau', 'favoris-logiciels', 'astuces', 'sources-cles'];
   C.partage = function () { return S.stock.lire('commun-actif', true) !== false; };
   var applique = false, derniere = null, envoi = null;
   C.appliquerReglages = function (r) {

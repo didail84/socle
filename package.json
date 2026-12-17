@@ -1,7 +1,7 @@
 {
   "name": "socle",
-  "version": "3.3.0",
-  "description": "Socle commun des logiciels de Didier Beltran : sauvegardes, historique, recherche, IA, profils, sécurité, exports, mode démo…",
+  "version": "3.4.0",
+  "description": "Socle commun des logiciels de Didier Beltran : sauvegardes, historique, recherche, IA, profils, sécurité, exports, mode démo, sources et licences…",
   "author": {
     "name": "Didier Beltran"
   },

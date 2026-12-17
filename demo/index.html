@@ -56,6 +56,7 @@
   }
   Socle.init({logiciel: 'Démo Chantier', version: '2.0.0', suite: 'chantier', cles: [CLE], depot: 'didail84/socle', recharger: dessiner,
     demo: {noms: ['client', 'nom'], villes: ['ville'], prix: ['ht']}});
+  Socle.sources.utiliser(['hubeau', 'georisques', 'ign-altimetrie', 'open-meteo', 'osm-overpass', 'meteo-france']);
   Socle.ui.installer({barre: true});
   Socle.recherche.source('Chantiers', () => lire().map((c, i) => ({titre: c.nom, sous: c.ville + ' · ' + c.client, type: 'chantier', id: String(i), ouvrir: () => Socle.notifications.toast('Ouverture de « ' + c.nom + ' »', 'info')})));
   Socle.alertes.source(() => lire().length ? [{texte: 'Analyse d’eau à refaire : ' + lire()[0].nom, niveau: 'warn'}, {texte: lire().length + ' chantier(s) en cours', niveau: 'info'}] : []);

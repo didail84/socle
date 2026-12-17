@@ -59,7 +59,7 @@
   /* ---------- Panneau Réglages communs ---------- */
   var ONGLETS = [
     ['sauvegardes', 'Sauvegardes'], ['profils', 'Profils'], ['affichage', 'Affichage'], ['securite', 'Sécurité'],
-    ['ia', 'Assistant IA'], ['communs', 'Partage et société'], ['historique', 'Historique et corbeille'], ['usage', 'Statistiques'], ['avance', 'Avancé']
+    ['ia', 'Assistant IA'], ['sources', 'Sources et licences'], ['communs', 'Partage et société'], ['historique', 'Historique et corbeille'], ['usage', 'Statistiques'], ['avance', 'Avancé']
   ];
   S.ui.reglages = function (onglet) {
     onglet = typeof onglet === 'string' ? onglet : 'sauvegardes';
@@ -160,6 +160,7 @@
       q(c, '.sc-test').onclick = function () { q(c, '.sc-res').textContent = '…'; S.ia.demander('Réponds seulement « OK ».', {sansCache: true, contexte: null}).then(function (x) { q(c, '.sc-res').textContent = '✅ ' + x.texte + ' (' + x.source + ')'; }).catch(function (err) { q(c, '.sc-res').textContent = '❌ ' + err.message; }); };
       q(c, '.sc-vc').onclick = function () { S.stock.ecrire('ia-cache', {}); S.notifications.toast('Cache vidé', 'ok'); };
     },
+    sources: function (c) { if (!admin(c)) return; S.sources.vue(c); },
     communs: function (c) {
       var en = S.carrefour.entete(), part = S.carrefour.partage();
       var champs = [['societe', 'Société'], ['adresse', 'Adresse'], ['cp', 'Code postal'], ['ville', 'Ville'], ['tel', 'Téléphone'], ['mail', 'Courriel'], ['siret', 'SIRET'], ['mentions', 'Mentions bas de page']];

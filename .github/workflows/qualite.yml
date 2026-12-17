@@ -1,4 +1,4 @@
-# Banc d'essai du socle à chaque modification (coche verte = les 68 cas sont justes)
+# Banc d'essai du socle à chaque modification (coche verte = tous les cas sont justes)
 name: Contrôle qualité du socle
 on: [push, pull_request]
 jobs:

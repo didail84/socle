@@ -1,5 +1,5 @@
 'use strict';
-/* Socle 3.3 — pont page ↔ ordinateur.
+/* Socle 3.4 — pont page ↔ ordinateur.
    Avec sandbox: true, preload.js ne peut pas charger d'autre fichier : copier le bloc ci-dessous à la fin de preload.js. */
 const {contextBridge, ipcRenderer} = require('electron');
 
@@ -44,5 +44,7 @@ contextBridge.exposeInMainWorld('socleDisque', {
   piecesDossiers: (l) => ipcRenderer.invoke('socle:piecesDossiers', l),
   piecesLister: (l, d) => ipcRenderer.invoke('socle:piecesLister', l, d),
   pieceAjouter: (l, d, n, c) => ipcRenderer.invoke('socle:pieceAjouter', l, d, n, c),
-  pieceSupprimer: (l, d, n) => ipcRenderer.invoke('socle:pieceSupprimer', l, d, n)
+  pieceSupprimer: (l, d, n) => ipcRenderer.invoke('socle:pieceSupprimer', l, d, n),
+  source: (u, o) => ipcRenderer.invoke('socle:source', u, o),
+  lireDonnees: (n) => ipcRenderer.invoke('socle:lireDonnees', n)
 });
