@@ -299,10 +299,10 @@ async function rejette(nom, fn, motif) { try { await fn(); cas(nom, false, 'pas 
     const malFaites = SO.CATALOGUE.filter((s) => !SO.LICENCES[s.licence] || ![1, 2, 3, 4].includes(s.niveau) || !s.attribution || !s.suites.length ||
       (s.niveau < 4 && (!/^https:\/\//.test(s.base) || !/^https:\/\//.test(s.doc))) || (s.cle && !/^https:\/\//.test(s.cle.obtenir)));
     egal('O2 chaque source : licence connue, niveau, mention, adresses https, lien pour la clé', malFaites.map((s) => s.id), []);
-    const main = fs.readFileSync(path.join(__dirname, '..', 'electron', 'socle-main.js'), 'utf8');
-    const hm = /HOTES_SOURCES = (\[[^\]]*\])/.exec(main);
+    const fMain = [path.join(__dirname, '..', 'electron', 'socle-main.js'), path.join(__dirname, '..', 'socle-main.js')].find((f) => fs.existsSync(f));
+    const hm = fMain ? /HOTES_SOURCES = (\[[^\]]*\])/.exec(fs.readFileSync(fMain, 'utf8')) : null;
     if (hm) egal('O3 sites autorisés : même liste dans la page et dans l’appli', JSON.parse(hm[1].replace(/'/g, '"')), SO.hotes());
-    else cas('O3 sites autorisés présents dans electron/socle-main.js (logiciel : copier le socle-main.js à jour)', !fs.existsSync(path.join(__dirname, '..', 'construire.js')));
+    else cas('O3 sites autorisés présents dans socle-main.js (logiciel : copier le socle-main.js à jour du socle)', !fMain);
     const ch = SO.catalogue({suite: 'chantier'});
     cas('O4 filtre par suite, tri par niveau', ch.some((s) => s.id === 'hubeau') && !ch.some((s) => s.id === 'tmdb') && ch.every((s, i) => !i || ch[i - 1].niveau <= s.niveau));
     egal('O5 recherche dans le catalogue (accents ignorés)', SO.catalogue({texte: 'piezometrie'}).map((s) => s.id), ['hubeau']);
