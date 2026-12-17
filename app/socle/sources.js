@@ -74,7 +74,7 @@
       base: 'https://www.vigicrues.gouv.fr/services', doc: 'https://www.vigicrues.gouv.fr/', licence: 'LO-2.0', cle: null, frais: 0.02, limiteJour: 500, statut: 'confirmer',
       attribution: 'Vigilance crues : Vigicrues (SCHAPI) — Licence Ouverte 2.0', pour: 'Alerte crue avant intervention en berge'},
     {id: 'open-meteo', nom: 'Open-Meteo', producteur: 'Open-Meteo', niveau: 1, suites: ['chantier', 'trail', 'famille', 'savoirs'], themes: ['météo', 'pluie', 'prévisions', 'vent', 'température'],
-      base: 'https://api.open-meteo.com/v1', doc: 'https://open-meteo.com/en/docs', licence: 'CC-BY-4.0', commercial: false, cle: null, frais: 0.04, limiteJour: 5000,
+      base: 'https://api.open-meteo.com/v1', hotesEnPlus: ['archive-api.open-meteo.com'], doc: 'https://open-meteo.com/en/docs', licence: 'CC-BY-4.0', commercial: false, cle: null, frais: 0.04, limiteJour: 5000,
       attribution: 'Météo : Open-Meteo.com — CC BY 4.0 (API gratuite réservée à l’usage non commercial)', pour: 'Pluie et météo du chantier ou de la sortie trail'},
     {id: 'meteo-france', nom: 'Météo-France (portail API)', producteur: 'Météo-France', niveau: 2, suites: ['chantier', 'trail'], themes: ['météo', 'vigilance', 'observations', 'prévisions'],
       base: 'https://public-api.meteofrance.fr/public', doc: 'https://portail-api.meteofrance.fr/', licence: 'LO-2.0',

@@ -62,6 +62,7 @@ Déjà en place avant le socle 2.0 : contrôle qualité et sources/fraîcheur (p
 
 ## Historique
 
+- **3.4.1** (2026-12-17) — Open-Meteo : archives météo (archive-api.open-meteo.com) ajoutées aux sites autorisés (pluie des jours passés dans AquaSol).
 - **3.4.0** (2026-12-17) — **Sources et licences** (liste validée par Didier le 17/12, « je valide tout ») : module `sources.js`.
   - **Catalogue partagé de 30 sources**, rangées par suite et par niveau : 1. API ouvertes sans clé (Hub’Eau, Géorisques, IGN altimétrie et géocodage, API Carto cadastre/urbanisme, API Géo, BRGM, Vigicrues, Open-Meteo, OpenStreetMap/Overpass, data.gouv.fr, TAXREF, GBIF, iNaturalist, Tela Botanica, Wikidata, Wikipédia, Wikimedia Commons, Open Food Facts, TheMealDB, TCGdex, Open Library, TheSportsDB) ; 2. API gratuites avec clé (Météo-France, NASA, Le Système Solaire, Rebrickable, Brickset, TMDB) ; 3. paquets de données embarqués (hors ligne) ; 4. l’IA en dernier recours.
   - **Clés réglées une seule fois** (Réglages communs › Sources et licences), partagées par tous les logiciels via `reglages-communs.json` (`sources-cles`), avec le lien « obtenir » pour chacune ; clés masquées dans journaux et rapports.

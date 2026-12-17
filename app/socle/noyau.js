@@ -20,7 +20,7 @@
   };
 
   var S = racine.Socle || {};
-  S.version = '3.4.0';
+  S.version = '3.4.1';
   S.SUITES = SUITES;
   S.conf = S.conf || {logiciel: 'Logiciel', version: '0.0.0', suite: 'chantier', cles: [], prefixe: '', depot: '', pont: null};
   S.aDom = typeof document !== 'undefined' && typeof window !== 'undefined';
