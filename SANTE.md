@@ -1,6 +1,6 @@
 # Santé des logiciels
 
-_Mis à jour le 17/12/2026 12:44:57 — 10 logiciel(s) sur 18 avec la série commune au vert._
+_Mis à jour le 18/12/2026 12:25:28 — 11 logiciel(s) sur 18 avec la série commune au vert._
 
 | Logiciel | Suite | Série commune | Windows | Mac | Linux | Test du test | Contrôle qualité | Dernière version |
 |---|---|---|---|---|---|---|---|---|
@@ -14,7 +14,7 @@ _Mis à jour le 17/12/2026 12:44:57 — 10 logiciel(s) sur 18 avec la série com
 | [Pointage chantier](https://github.com/didail84/pointage-chantier) | Chantier | [❌ failure](https://github.com/didail84/pointage-chantier/actions/runs/49393293677) | ✅ | ❌ | ✅ | ✅ | ✅ réussi | V1.2.0 |
 | [Devis global](https://github.com/didail84/devis-global) | Chantier | [❌ failure](https://github.com/didail84/devis-global/actions/runs/49391344927) | ✅ | ❌ | ✅ | ✅ | ✅ réussi | v1.0.0 🛡 |
 | [Roseau Gestion](https://github.com/didail84/gestion-affaires) | Chantier | [✅ réussi](https://github.com/didail84/gestion-affaires/actions/runs/49391275027) | ✅ | ✅ | ✅ | ✅ | ✅ réussi | V1.4.0 🛡 |
-| [AquaSol](https://github.com/didail84/aquasol) | Chantier | [❌ failure](https://github.com/didail84/aquasol/actions/runs/49389595210) | ✅ | ❌ | ✅ | ✅ | ✅ réussi | V2.2.0 |
+| [AquaSol](https://github.com/didail84/aquasol) | Chantier | [✅ réussi](https://github.com/didail84/aquasol/actions/runs/50092703357) | ✅ | — | ✅ | ✅ | ✅ réussi | V2.2.0 |
 | [Gabarit (poids lourds)](https://github.com/didail84/gabarit-pl) | Chantier | [❌ failure](https://github.com/didail84/gabarit-pl/actions/runs/49389718473) | ✅ | ❌ | ✅ | ✅ | ✅ réussi | v2.3.0 |
 | [La Vigie des Risques](https://github.com/didail84/vigie-des-risques) | Savoirs | [✅ réussi](https://github.com/didail84/vigie-des-risques/actions/runs/49392851930) | ✅ | ✅ | ✅ | ✅ | ✅ réussi | v2.1.0 |
 | [TrailMaster Pro](https://github.com/didail84/trailmaster-pro) | Trail | [❌ failure](https://github.com/didail84/trailmaster-pro/actions/runs/49390781641) | ✅ | ❌ | ❌ | ✅ | ✅ réussi | v108 |

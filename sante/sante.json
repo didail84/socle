@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-17T11:44:57.095Z",
+  "date": "2026-12-18T11:25:28.048Z",
   "logiciels": [
     {
       "nom": "PhytoQuant",
@@ -277,22 +277,21 @@
       "suite": "Chantier",
       "lien": "https://github.com/didail84/aquasol",
       "serie": {
-        "etat": "failure",
-        "icone": "❌",
-        "date": "2026-12-14T21:09:07Z",
-        "lien": "https://github.com/didail84/aquasol/actions/runs/49389595210"
+        "etat": "réussi",
+        "icone": "✅",
+        "date": "2026-12-17T15:48:39Z",
+        "lien": "https://github.com/didail84/aquasol/actions/runs/50092703357"
       },
       "qualite": {
         "etat": "réussi",
         "icone": "✅",
-        "date": "2026-12-12T21:01:31Z",
-        "lien": "https://github.com/didail84/aquasol/actions/runs/49025533395"
+        "date": "2026-12-17T15:47:26Z",
+        "lien": "https://github.com/didail84/aquasol/actions/runs/50092703385"
       },
       "systemes": {
-        "Test du test": "✅",
+        "Windows": "✅",
         "Linux": "✅",
-        "Mac": "❌",
-        "Windows": "✅"
+        "Test du test": "✅"
       },
       "version": "V2.2.0",
       "publiee": "2026-12-04T10:06:44Z",
@@ -472,8 +471,8 @@
       "qualite": {
         "etat": "réussi",
         "icone": "✅",
-        "date": "2026-12-12T20:59:13Z",
-        "lien": "https://github.com/didail84/socle/actions/runs/49025511616"
+        "date": "2026-12-17T15:42:13Z",
+        "lien": "https://github.com/didail84/socle/actions/runs/50091654429"
       }
     }
   ]
